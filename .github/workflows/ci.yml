@@ -72,6 +72,10 @@ jobs:
                   CREATE ROLE anon NOINHERIT;
                 END IF;
               END \\$\\$;
+              CREATE SCHEMA IF NOT EXISTS auth;
+              CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS \\$\\$
+                SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
+              \\$\\$;
             \`);
             await sql.unsafe('CREATE DATABASE manatek_rls_test');
             await sql.end();
