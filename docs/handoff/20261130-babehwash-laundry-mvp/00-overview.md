@@ -28,33 +28,35 @@
 
 ## Parallel Execution Plan
 
+> **GitHub Issues Workflow (Wajib):** Setiap task di bawah terhubung ke GitHub Issue pada `babehwash-laundry/babehwash-laundry-alpha-7`. Worker `/swarm` wajib mencantumkan referensi issue (`Refs #N` pada commit dan `Closes #N` pada PR) serta menutup/memperbarui status issue saat verifikasi selesai.
+
 ### Wave 1 (Start Immediately in Parallel)
 
-- [ ] [01-shared-domain-contracts.md](./01-shared-domain-contracts.md) - Shared `zod/v4-mini` DTOs, enums, and API schemas for all laundry domains
-- [ ] [02-db-schema-migration-and-staging.md](./02-db-schema-migration-and-staging.md) - Drizzle schema, `0001_laundry_domain.sql` migration, RLS, seed, and Staging DB apply
-- [ ] [03-infra-r2-and-fonnte-client.md](./03-infra-r2-and-fonnte-client.md) - Cloudflare R2 bucket provisioning, env config, and Fonnte WhatsApp API client
+- [ ] [01-shared-domain-contracts.md](./01-shared-domain-contracts.md) (#1) - Shared `zod/v4-mini` DTOs, enums, and API schemas for all laundry domains
+- [ ] [02-db-schema-migration-and-staging.md](./02-db-schema-migration-and-staging.md) (#2) - Drizzle schema, `0001_laundry_domain.sql` migration, RLS, seed, and Staging DB apply
+- [ ] [03-infra-r2-and-fonnte-client.md](./03-infra-r2-and-fonnte-client.md) (#3) - Cloudflare R2 bucket provisioning, env config, and Fonnte WhatsApp API client
 
 ### Wave 2 (After Wave 1)
 
-- [ ] [04-api-core-data-outlets-staff.md](./04-api-core-data-outlets-staff.md) - Outlets, Staff Profiles, and Owner registration repositories & routes (Depends on: `01`, `02`, `03`)
-- [ ] [05-api-catalog-and-inventory.md](./05-api-catalog-and-inventory.md) - Services, workflow steps, fragrances, items, payment methods, vouchers, and inventory repositories & routes (Depends on: `01`, `02`)
-- [ ] [06-api-customers-and-orders.md](./06-api-customers-and-orders.md) - Customers, POS Orders (SKU/QR, auto-deduct inventory, R2 item photos, payments, Fonnte WA), and Deletion Requests (Depends on: `01`, `02`, `03`)
-- [ ] [07-api-production-courier-public.md](./07-api-production-courier-public.md) - Workshop production checklist/QR lookup, Courier tasks/proofs, and Public track API (Depends on: `01`, `02`)
+- [ ] [04-api-core-data-outlets-staff.md](./04-api-core-data-outlets-staff.md) (#4) - Outlets, Staff Profiles, and Owner registration repositories & routes (Depends on: `01`, `02`, `03`)
+- [ ] [05-api-catalog-and-inventory.md](./05-api-catalog-and-inventory.md) (#5) - Services, workflow steps, fragrances, items, payment methods, vouchers, and inventory repositories & routes (Depends on: `01`, `02`)
+- [ ] [06-api-customers-and-orders.md](./06-api-customers-and-orders.md) (#6) - Customers, POS Orders (SKU/QR, auto-deduct inventory, R2 item photos, payments, Fonnte WA), and Deletion Requests (Depends on: `01`, `02`, `03`)
+- [ ] [07-api-production-courier-public.md](./07-api-production-courier-public.md) (#7) - Workshop production checklist/QR lookup, Courier tasks/proofs, and Public track API (Depends on: `01`, `02`)
 
 ### Wave 3 (After Wave 2)
 
-- [ ] [08-api-wiring-and-rbac-middleware.md](./08-api-wiring-and-rbac-middleware.md) - Wire all Hono sub-routers into `app.ts`, outlet-scoped RBAC middleware, and `/me` staff context (Depends on: `04`, `05`, `06`, `07`)
-- [ ] [09-web-shell-rbac-and-services.md](./09-web-shell-rbac-and-services.md) - Adaptive role-based shell (sidebar + mobile bottom nav), bottom-sheet primitive, tactile mobile CSS, outlet store, and API hooks (Depends on: `01`, `08`)
-- [ ] [10-web-public-landing-track-register.md](./10-web-public-landing-track-register.md) - 100% mobile-first public landing, `/track/$orderNumber` QR/number tracker, and Owner registration (Depends on: `01`, `08`)
+- [ ] [08-api-wiring-and-rbac-middleware.md](./08-api-wiring-and-rbac-middleware.md) (#8) - Wire all Hono sub-routers into `app.ts`, outlet-scoped RBAC middleware, and `/me` staff context (Depends on: `04`, `05`, `06`, `07`)
+- [ ] [09-web-shell-rbac-and-services.md](./09-web-shell-rbac-and-services.md) (#9) - Adaptive role-based shell (sidebar + mobile bottom nav), bottom-sheet primitive, tactile mobile CSS, outlet store, and API hooks (Depends on: `01`, `08`)
+- [ ] [10-web-public-landing-track-register.md](./10-web-public-landing-track-register.md) (#10) - 100% mobile-first public landing, `/track/$orderNumber` QR/number tracker, and Owner registration (Depends on: `01`, `08`)
 
 ### Wave 4 (After Wave 3)
 
-- [ ] [11-web-core-data-management.md](./11-web-core-data-management.md) - `/app/core-data` Owner management (desktop/tablet-first + mobile bottom sheets & card lists) (Depends on: `09`)
-- [ ] [12-web-pos-cashier-flow.md](./12-web-pos-cashier-flow.md) - `/app/pos` mobile/tablet-first Cashier flow with thumb-zone bottom bar, camera photos, and bottom-sheet receipt/print/WA (Depends on: `09`)
-- [ ] [13-web-orders-and-deletion-approval.md](./13-web-orders-and-deletion-approval.md) - `/app/orders` mobile card rows / desktop table, bottom-sheet detail/settlement, and Owner Deletion Approval tab (Depends on: `09`)
-- [ ] [14-web-workshop-production.md](./14-web-workshop-production.md) - `/app/production` mobile-first Workshop queue, thumb-zone QR scan, >=44px checklist, and bottom-sheet rack picker (Depends on: `09`)
-- [ ] [15-web-courier-and-dashboard.md](./15-web-courier-and-dashboard.md) - `/app/courier` 100% mobile-first task board & `/app` adaptive role KPI Dashboard (Depends on: `09`)
+- [ ] [11-web-core-data-management.md](./11-web-core-data-management.md) (#11) - `/app/core-data` Owner management (desktop/tablet-first + mobile bottom sheets & card lists) (Depends on: `09`)
+- [ ] [12-web-pos-cashier-flow.md](./12-web-pos-cashier-flow.md) (#12) - `/app/pos` mobile/tablet-first Cashier flow with thumb-zone bottom bar, camera photos, and bottom-sheet receipt/print/WA (Depends on: `09`)
+- [ ] [13-web-orders-and-deletion-approval.md](./13-web-orders-and-deletion-approval.md) (#13) - `/app/orders` mobile card rows / desktop table, bottom-sheet detail/settlement, and Owner Deletion Approval tab (Depends on: `09`)
+- [ ] [14-web-workshop-production.md](./14-web-workshop-production.md) (#14) - `/app/production` mobile-first Workshop queue, thumb-zone QR scan, >=44px checklist, and bottom-sheet rack picker (Depends on: `09`)
+- [ ] [15-web-courier-and-dashboard.md](./15-web-courier-and-dashboard.md) (#15) - `/app/courier` 100% mobile-first task board & `/app` adaptive role KPI Dashboard (Depends on: `09`)
 
 ### Wave 5 (After Wave 4)
 
-- [ ] [16-e2e-staging-qa-and-cleanup.md](./16-e2e-staging-qa-and-cleanup.md) - Full quality gate, live Staging browser verification across viewports, mobile tactile & CWV/a11y audit, and cleanup (Depends on: `10`, `11`, `12`, `13`, `14`, `15`)
+- [ ] [16-e2e-staging-qa-and-cleanup.md](./16-e2e-staging-qa-and-cleanup.md) (#16) - Full quality gate, live Staging browser verification across viewports, mobile tactile & CWV/a11y audit, and cleanup (Depends on: `10`, `11`, `12`, `13`, `14`, `15`)
