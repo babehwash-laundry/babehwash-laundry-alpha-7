@@ -1,5 +1,8 @@
 import type { RoleDTO } from '@babehwash-laundry-alpha-7/shared/auth'
-import { defaultFullNameFromEmail, type MemberDTO } from '@babehwash-laundry-alpha-7/shared/contracts'
+import {
+  defaultFullNameFromEmail,
+  type MemberDTO,
+} from '@babehwash-laundry-alpha-7/shared/contracts'
 import { createFileRoute } from '@tanstack/react-router'
 import { PlusIcon, UsersIcon } from 'lucide-react'
 import { RequireRole } from '@/components/auth/access'

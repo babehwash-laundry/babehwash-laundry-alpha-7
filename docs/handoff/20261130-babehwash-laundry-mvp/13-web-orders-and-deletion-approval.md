@@ -10,7 +10,7 @@ Build `/app/orders` with mobile-first compact order cards (`< 768px`, zero horiz
 
 ## Context & Constraints
 
-- Per diagram: *"Daftar transaksi yang perlu dihapus, tab ini hanya bisa dibuka oleh admin / owner."*
+- Per diagram: _"Daftar transaksi yang perlu dihapus, tab ini hanya bisa dibuka oleh admin / owner."_
 - Fetch `/api/orders/summary` for top KPI strip (Total Transaksi, Belum Lunas, Menunggu Persetujuan Hapus, Total Omzet) with server-side pagination + search + status filters.
 - Follow `tactile-design/references/mobile.md`:
   - Replace wide order tables with compact tap-friendly cards (`>= 44px` row/button targets) on `< 768px`.

@@ -1,4 +1,7 @@
-import type { AuditActionDTO, AuditEntityTypeDTO } from '@babehwash-laundry-alpha-7/shared/contracts'
+import type {
+  AuditActionDTO,
+  AuditEntityTypeDTO,
+} from '@babehwash-laundry-alpha-7/shared/contracts'
 import { eq } from 'drizzle-orm'
 import { isConstraintError, RepositoryError } from '../http/errors'
 import type { Database } from './client'

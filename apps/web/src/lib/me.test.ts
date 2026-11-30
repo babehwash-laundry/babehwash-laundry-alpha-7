@@ -228,7 +228,9 @@ describe('Same-Origin API Proxy (/api/*) & resolveApiBaseUrl', () => {
     expect(res.status).toBe(200)
     expect(res.headers.get('cache-control')).toBe('no-store')
     const body = (await res.json()) as { url: string; auth: string; host: string | null }
-    expect(body.url).toBe(`https://${'babehwash-laundry-alpha-7'.toLowerCase()}-api.internal/me?check=1`)
+    expect(body.url).toBe(
+      `https://${'babehwash-laundry-alpha-7'.toLowerCase()}-api.internal/me?check=1`,
+    )
     expect(body.auth).toBe('Bearer test-jwt')
     expect(body.host).toBeNull()
   })

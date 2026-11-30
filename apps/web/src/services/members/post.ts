@@ -1,4 +1,7 @@
-import { CreateMemberRequestBodyDTOSchema, MemberDTOSchema } from '@babehwash-laundry-alpha-7/shared/contracts'
+import {
+  CreateMemberRequestBodyDTOSchema,
+  MemberDTOSchema,
+} from '@babehwash-laundry-alpha-7/shared/contracts'
 import { z } from 'zod/v4-mini'
 import { apiCall, resolveOrganizationEndpoint } from '@/services/http'
 

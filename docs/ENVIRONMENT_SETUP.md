@@ -68,11 +68,11 @@ Pastikan `HYPERDRIVE` ID di `apps/api/wrangler.jsonc` sudah diisi dengan ID Hype
 
 Tambahkan secrets berikut di **GitHub Repository -> Settings -> Secrets and variables -> Actions**:
 
-| Secret / Variable | Kegunaan |
-|---|---|
-| `CLOUDFLARE_API_TOKEN` | Deploy Workers & Pages via CI |
-| `CLOUDFLARE_ACCOUNT_ID` | ID akun Cloudflare |
-| `PROD_SUPABASE_URL` | URL project Supabase Production |
-| `PROD_SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_...`) Production |
-| `PROD_DATABASE_URL` | Connection string Session Pooler Production |
-| `PREVIEW_SUPABASE_PUBLISHABLE_KEY` | *(Opsional)* Publishable key untuk PR Preview |
+| Secret / Variable                  | Kegunaan                                          |
+| ---------------------------------- | ------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`             | Deploy Workers & Pages via CI                     |
+| `CLOUDFLARE_ACCOUNT_ID`            | ID akun Cloudflare                                |
+| `PROD_SUPABASE_URL`                | URL project Supabase Production                   |
+| `PROD_SUPABASE_PUBLISHABLE_KEY`    | Publishable key (`sb_publishable_...`) Production |
+| `PROD_DATABASE_URL`                | Connection string Session Pooler Production       |
+| `PREVIEW_SUPABASE_PUBLISHABLE_KEY` | _(Opsional)_ Publishable key untuk PR Preview     |

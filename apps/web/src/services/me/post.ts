@@ -1,4 +1,8 @@
-import { AVATAR_MAX_BYTES, MeResponseDTOSchema, mePath } from '@babehwash-laundry-alpha-7/shared/auth'
+import {
+  AVATAR_MAX_BYTES,
+  MeResponseDTOSchema,
+  mePath,
+} from '@babehwash-laundry-alpha-7/shared/auth'
 import { ATTACHMENT_IMAGE_MIME_TYPES } from '@babehwash-laundry-alpha-7/shared/contracts'
 import { z } from 'zod/v4-mini'
 import { getApiBaseUrl } from '@/lib/api'

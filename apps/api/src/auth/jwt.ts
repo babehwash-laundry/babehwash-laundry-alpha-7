@@ -1,4 +1,8 @@
-import { MeResponseDTOSchema, RoleDTOSchema, type MeResponseDTO } from '@babehwash-laundry-alpha-7/shared/auth'
+import {
+  MeResponseDTOSchema,
+  RoleDTOSchema,
+  type MeResponseDTO,
+} from '@babehwash-laundry-alpha-7/shared/auth'
 import { eq } from 'drizzle-orm'
 import { z } from 'zod/v4-mini'
 import { createDatabase, type Database } from '../db/client'
