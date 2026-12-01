@@ -19,12 +19,12 @@ const THEME_STORAGE_KEY = 'babehwash-laundry-alpha-7:theme'
 
 function resolveSubRouteInfo(
   pathname: string,
-): { label: string; parentTo: '/' | '/settings/users' } | null {
-  if (pathname === '/settings/users' || pathname.startsWith('/settings/users/')) {
-    return { label: 'Pengguna', parentTo: '/settings/users' }
+): { label: string; parentTo: '/app' | '/app/settings/users' } | null {
+  if (pathname === '/app/settings/users' || pathname.startsWith('/app/settings/users/')) {
+    return { label: 'Pengguna', parentTo: '/app/settings/users' }
   }
-  if (pathname === '/settings/audit-logs' || pathname.startsWith('/settings/audit-logs/')) {
-    return { label: 'Riwayat audit', parentTo: '/settings/users' }
+  if (pathname === '/app/settings/audit-logs' || pathname.startsWith('/app/settings/audit-logs/')) {
+    return { label: 'Riwayat audit', parentTo: '/app/settings/users' }
   }
   return null
 }
@@ -93,7 +93,7 @@ export function AppShell({
               <BreadcrumbList className="flex-nowrap overflow-hidden">
                 <BreadcrumbItem className="hidden sm:inline-flex">
                   <BreadcrumbLink asChild className="inline-flex min-h-6 items-center">
-                    <Link to="/">Babehwash Laundry Alpha 7</Link>
+                    <Link to="/app">Babehwash Laundry Alpha 7</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="hidden sm:inline-flex" />

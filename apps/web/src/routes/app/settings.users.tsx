@@ -37,7 +37,7 @@ import {
   useUsersSettings,
 } from '@/hooks/domain/useUsersSettings'
 
-export const Route = createFileRoute('/_app/settings/users')({
+export const Route = createFileRoute('/app/settings/users')({
   head: () => ({ meta: [{ title: 'Pengguna · Babehwash Laundry Alpha 7' }] }),
   component: UsersSettingsPage,
 })

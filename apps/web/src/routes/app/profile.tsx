@@ -13,7 +13,7 @@ import { useProfileSettings } from '@/hooks/domain/useProfileSettings'
 import { roleLabel } from '@/lib/access'
 import { cn } from '@/lib/utils'
 
-export const Route = createFileRoute('/_app/profile')({
+export const Route = createFileRoute('/app/profile')({
   head: () => ({ meta: [{ title: 'Profil · Babehwash Laundry Alpha 7' }] }),
   component: ProfilePage,
 })

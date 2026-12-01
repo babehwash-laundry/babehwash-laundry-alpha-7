@@ -88,7 +88,7 @@ export function Forbidden() {
         </p>
         <div className="mt-6">
           <Button asChild className="px-6">
-            <Link to="/">Kembali ke dasbor</Link>
+            <Link to="/app">Kembali ke dasbor</Link>
           </Button>
         </div>
       </Card>

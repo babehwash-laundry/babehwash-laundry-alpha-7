@@ -10,7 +10,7 @@ import { syncSessionCookie } from '@/lib/session-cookie'
 import { getSsrBootstrap, getSsrSidebarOpen } from '@/lib/ssr-data'
 import { profileStore } from '@/stores/profile'
 
-export const Route = createFileRoute('/_app')({
+export const Route = createFileRoute('/app')({
   head: () => ({
     meta: [{ name: 'robots', content: 'noindex, nofollow' }],
   }),

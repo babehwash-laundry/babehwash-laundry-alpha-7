@@ -8,6 +8,13 @@
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
 
 :root {
   --radius: 1rem;
@@ -259,5 +266,82 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile tactile utilities */
+html,
+body {
+  min-height: 100dvh;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+[role='button'],
+[role='tab'],
+[role='switch'],
+summary,
+select {
+  touch-action: manipulation;
+}
+
+@utility touch-target {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility h-dvh-safe {
+  height: 100dvh;
+}
+
+@utility pointer-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--wise-hover);
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .touch-target::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 47.99rem) {
+  .mobile-stack:not(:root) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mobile-stack-reverse:not(:root) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  :is(.mobile-stack, .mobile-stack-reverse) > * {
+    width: 100%;
+    justify-content: center;
   }
 }

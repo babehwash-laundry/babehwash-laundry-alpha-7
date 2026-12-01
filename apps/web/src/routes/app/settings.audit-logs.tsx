@@ -33,7 +33,7 @@ import { can } from '@/lib/access'
 import { auditActionLabel, auditEntityTypeLabel } from '@/lib/audit-logs'
 import { useAppProfile } from '@/lib/use-app-profile'
 
-export const Route = createFileRoute('/_app/settings/audit-logs')({
+export const Route = createFileRoute('/app/settings/audit-logs')({
   head: () => ({ meta: [{ title: 'Riwayat audit · Babehwash Laundry Alpha 7' }] }),
   component: AuditLogsSettingsPage,
 })

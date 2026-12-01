@@ -3,7 +3,7 @@ import { PageHeader } from '@/components/layout/page-header'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useAppProfile } from '@/lib/use-app-profile'
 
-export const Route = createFileRoute('/_app/')({
+export const Route = createFileRoute('/app/')({
   head: () => ({
     meta: [{ title: 'Babehwash Laundry Alpha 7' }],
   }),
