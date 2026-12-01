@@ -29,7 +29,12 @@ export function resolvePostgresSslOption(databaseUrl: string): 'require' | undef
     .trim()
     .toLowerCase()
     .replace(/^\[(.*)\]$/, '$1')
-  if (!normalizedHost || LOCAL_POSTGRES_HOSTS.has(normalizedHost)) {
+  if (
+    !normalizedHost ||
+    LOCAL_POSTGRES_HOSTS.has(normalizedHost) ||
+    normalizedHost === 'hyperdrive.local' ||
+    normalizedHost.endsWith('.hyperdrive.local')
+  ) {
     return undefined
   }
 

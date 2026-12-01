@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --port 3761 --ip localhost --inspector-port 3769",
+    "dev": "bun --env-file=.dev.vars run wrangler dev --port 3761 --ip localhost --inspector-port 3769",
     "build": "wrangler deploy --dry-run --outdir dist",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "db:generate": "drizzle-kit generate",
