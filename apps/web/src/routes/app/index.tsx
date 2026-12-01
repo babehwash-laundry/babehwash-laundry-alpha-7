@@ -1,55 +1,51 @@
+import { useSelector } from '@legendapp/state/react'
 import { createFileRoute } from '@tanstack/react-router'
-import { PageHeader } from '@/components/layout/page-header'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { DashboardSkeleton } from '@/components/dashboard/dashboard-skeleton'
+import { OwnerDashboard } from '@/components/dashboard/owner-dashboard'
+import {
+  CashierDashboard,
+  CourierDashboard,
+  WorkshopDashboard,
+} from '@/components/dashboard/role-dashboards'
+import { useLaundryMe } from '@/hooks/api/useLaundryMe'
+import { activeRole, activeStaffRole } from '@/lib/access'
 import { useAppProfile } from '@/lib/use-app-profile'
+import { outletStore } from '@/stores/outlet'
 
 export const Route = createFileRoute('/app/')({
   head: () => ({
-    meta: [{ title: 'Babehwash Laundry Alpha 7' }],
+    meta: [{ title: 'Beranda · Babehwash Laundry Alpha 7' }],
   }),
-  component: StarterHomePage,
+  component: AdaptiveDashboardPage,
 })
 
-function StarterHomePage() {
+function AdaptiveDashboardPage() {
   const { me } = useAppProfile()
-  const activeOrg =
-    me?.memberships.find((m) => m.organizationId === me.activeOrganizationId)?.organizationName ??
-    'Babehwash Laundry Alpha 7'
+  const { data: laundryMe, isPending: isLoadingLaundryMe } = useLaundryMe()
+  const activeOutletId = useSelector(outletStore.activeOutletId)
 
-  return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-      <PageHeader title="Beranda" />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">Organisasi</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xl font-bold tracking-tight">{activeOrg}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">Status akun</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xl font-bold tracking-tight">Aktif</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Siap dibangun
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              Ganti halaman ini dengan beranda publik, workspace, atau tampilan utama sesuai ide
-              aplikasi Anda.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  )
+  const orgName =
+    me?.memberships.find((m) => m.organizationId === me.activeOrganizationId)?.organizationName ??
+    'BabehWash Laundry'
+  const activeOutletName =
+    laundryMe?.outlets.find((outlet) => outlet.id === activeOutletId)?.name ?? orgName
+
+  if (isLoadingLaundryMe) {
+    return <DashboardSkeleton />
+  }
+
+  const orgRole = activeRole(me)
+  const staffRole = activeStaffRole(laundryMe?.staffProfiles, orgRole)
+
+  if (staffRole === 'cashier') {
+    return <CashierDashboard outletName={activeOutletName} />
+  }
+  if (staffRole === 'workshop') {
+    return <WorkshopDashboard outletName={activeOutletName} />
+  }
+  if (staffRole === 'courier') {
+    return <CourierDashboard outletName={activeOutletName} />
+  }
+
+  return <OwnerDashboard outletName={activeOutletName} />
 }

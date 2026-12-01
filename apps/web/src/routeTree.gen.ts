@@ -16,6 +16,11 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ApiSplatRouteImport } from './routes/api.$'
 import { Route as ApiSessionRouteImport } from './routes/api.session'
 import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppCoreDataRouteImport } from './routes/app/core-data'
+import { Route as AppCourierRouteImport } from './routes/app/courier'
+import { Route as AppOrdersRouteImport } from './routes/app/orders'
+import { Route as AppPosRouteImport } from './routes/app/pos'
+import { Route as AppProductionRouteImport } from './routes/app/production'
 import { Route as AppProfileRouteImport } from './routes/app/profile'
 import { Route as TrackOrderNumberRouteImport } from './routes/track.$orderNumber'
 import { Route as AppSettingsAuditLogsRouteImport } from './routes/app/settings.audit-logs'
@@ -56,6 +61,31 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCoreDataRoute = AppCoreDataRouteImport.update({
+  id: '/core-data',
+  path: '/core-data',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCourierRoute = AppCourierRouteImport.update({
+  id: '/courier',
+  path: '/courier',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOrdersRoute = AppOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPosRoute = AppPosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProductionRoute = AppProductionRouteImport.update({
+  id: '/production',
+  path: '/production',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProfileRoute = AppProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -84,6 +114,11 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/api/$': typeof ApiSplatRoute
   '/api/session': typeof ApiSessionRoute
+  '/app/core-data': typeof AppCoreDataRoute
+  '/app/courier': typeof AppCourierRoute
+  '/app/orders': typeof AppOrdersRoute
+  '/app/pos': typeof AppPosRoute
+  '/app/production': typeof AppProductionRoute
   '/app/profile': typeof AppProfileRoute
   '/track/$orderNumber': typeof TrackOrderNumberRoute
   '/app/': typeof AppIndexRoute
@@ -96,6 +131,11 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/api/$': typeof ApiSplatRoute
   '/api/session': typeof ApiSessionRoute
+  '/app/core-data': typeof AppCoreDataRoute
+  '/app/courier': typeof AppCourierRoute
+  '/app/orders': typeof AppOrdersRoute
+  '/app/pos': typeof AppPosRoute
+  '/app/production': typeof AppProductionRoute
   '/app/profile': typeof AppProfileRoute
   '/track/$orderNumber': typeof TrackOrderNumberRoute
   '/app': typeof AppIndexRoute
@@ -110,6 +150,11 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/api/$': typeof ApiSplatRoute
   '/api/session': typeof ApiSessionRoute
+  '/app/core-data': typeof AppCoreDataRoute
+  '/app/courier': typeof AppCourierRoute
+  '/app/orders': typeof AppOrdersRoute
+  '/app/pos': typeof AppPosRoute
+  '/app/production': typeof AppProductionRoute
   '/app/profile': typeof AppProfileRoute
   '/track/$orderNumber': typeof TrackOrderNumberRoute
   '/app/': typeof AppIndexRoute
@@ -125,6 +170,11 @@ export interface FileRouteTypes {
     | '/register'
     | '/api/$'
     | '/api/session'
+    | '/app/core-data'
+    | '/app/courier'
+    | '/app/orders'
+    | '/app/pos'
+    | '/app/production'
     | '/app/profile'
     | '/track/$orderNumber'
     | '/app/'
@@ -137,6 +187,11 @@ export interface FileRouteTypes {
     | '/register'
     | '/api/$'
     | '/api/session'
+    | '/app/core-data'
+    | '/app/courier'
+    | '/app/orders'
+    | '/app/pos'
+    | '/app/production'
     | '/app/profile'
     | '/track/$orderNumber'
     | '/app'
@@ -150,6 +205,11 @@ export interface FileRouteTypes {
     | '/register'
     | '/api/$'
     | '/api/session'
+    | '/app/core-data'
+    | '/app/courier'
+    | '/app/orders'
+    | '/app/pos'
+    | '/app/production'
     | '/app/profile'
     | '/track/$orderNumber'
     | '/app/'
@@ -218,6 +278,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/core-data': {
+      id: '/app/core-data'
+      path: '/core-data'
+      fullPath: '/app/core-data'
+      preLoaderRoute: typeof AppCoreDataRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/courier': {
+      id: '/app/courier'
+      path: '/courier'
+      fullPath: '/app/courier'
+      preLoaderRoute: typeof AppCourierRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/orders': {
+      id: '/app/orders'
+      path: '/orders'
+      fullPath: '/app/orders'
+      preLoaderRoute: typeof AppOrdersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pos': {
+      id: '/app/pos'
+      path: '/pos'
+      fullPath: '/app/pos'
+      preLoaderRoute: typeof AppPosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/production': {
+      id: '/app/production'
+      path: '/production'
+      fullPath: '/app/production'
+      preLoaderRoute: typeof AppProductionRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/profile': {
       id: '/app/profile'
       path: '/profile'
@@ -250,6 +345,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppCoreDataRoute: typeof AppCoreDataRoute
+  AppCourierRoute: typeof AppCourierRoute
+  AppOrdersRoute: typeof AppOrdersRoute
+  AppPosRoute: typeof AppPosRoute
+  AppProductionRoute: typeof AppProductionRoute
   AppProfileRoute: typeof AppProfileRoute
   AppIndexRoute: typeof AppIndexRoute
   AppSettingsAuditLogsRoute: typeof AppSettingsAuditLogsRoute
@@ -257,6 +357,11 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppCoreDataRoute: AppCoreDataRoute,
+  AppCourierRoute: AppCourierRoute,
+  AppOrdersRoute: AppOrdersRoute,
+  AppPosRoute: AppPosRoute,
+  AppProductionRoute: AppProductionRoute,
   AppProfileRoute: AppProfileRoute,
   AppIndexRoute: AppIndexRoute,
   AppSettingsAuditLogsRoute: AppSettingsAuditLogsRoute,
@@ -277,3 +382,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
