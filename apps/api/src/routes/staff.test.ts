@@ -1,8 +1,10 @@
 import { Hono } from 'hono'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { RoleDTO } from '@babehwash-laundry-alpha-7/shared/auth'
+import { clearPrincipalCache, createDatabasePrincipalLookup, readPrincipalCache } from '../auth/jwt'
 import { RepositoryError } from '../http/errors'
 import type { ApiEnv } from '../env'
+import { meRoutes } from './me'
 import { registerOwnerRoutes, staffRoutes } from './staff'
 
 const repo = vi.hoisted(() => ({
@@ -67,7 +69,10 @@ const send = (method: string, body: unknown, headers: Record<string, string> = {
 })
 
 describe('staff routes', () => {
-  beforeEach(() => vi.clearAllMocks())
+  beforeEach(() => {
+    vi.clearAllMocks()
+    clearPrincipalCache()
+  })
 
   it('lists staff filtered by outlet and role', async () => {
     repo.findStaffList.mockResolvedValue({ items: [staffDto], limit: 20, offset: 0, total: 1 })
@@ -130,5 +135,154 @@ describe('staff routes', () => {
       send('POST', {}, { Authorization: 'Bearer token' }),
     )
     expect(bad.status).toBe(400)
+  })
+
+  it('invalidates principalCache on POST /staff/register-owner so next /me returns updated memberships', async () => {
+    const cacheScope = 'staff-register-owner-test'
+    let activeOrganizationId: string | null = null
+    let membershipRows: Array<{
+      organizationId: string
+      role: 'owner' | 'admin'
+      createdAt: Date
+      organization: { id: string; name: string }
+    }> = []
+
+    const mockLookupDb = {
+      query: {
+        users: {
+          findFirst: vi.fn(async () => ({
+            id: USER,
+            email: 'owner@example.com',
+            fullName: 'Owner',
+            avatarPreset: 'preset-01',
+            avatarObjectKey: null,
+            activeOrganizationId,
+          })),
+        },
+        memberships: {
+          findMany: vi.fn(async () => membershipRows),
+        },
+      },
+    } as unknown as Parameters<typeof createDatabasePrincipalLookup>[0]
+
+    const lookup = createDatabasePrincipalLookup(mockLookupDb, { cacheScope })
+
+    repo.bootstrapOwnerOrganization.mockImplementation(async () => {
+      activeOrganizationId = ORG
+      membershipRows = [
+        {
+          organizationId: ORG,
+          role: 'owner',
+          createdAt: new Date('2026-01-01T00:00:00Z'),
+          organization: { id: ORG, name: 'Babeh' },
+        },
+      ]
+      return {
+        organization: { id: ORG, name: 'Babeh' },
+        outlet: { id: OUTLET },
+        staff: staffDto,
+      }
+    })
+
+    const app = new Hono<ApiEnv>()
+    app.use('*', async (c, next) => {
+      c.set('getDatabase', () => ({ db: {} }) as never)
+      c.set('verifyAccessToken', async () => lookup({ userId: USER, email: 'owner@example.com' }))
+      await next()
+    })
+    app.route('/', meRoutes)
+    app.route('/staff', registerOwnerRoutes)
+
+    const authHeaders = { Authorization: 'Bearer token' }
+
+    const firstMeRes = await app.request('/me', { headers: authHeaders })
+    expect(firstMeRes.status).toBe(200)
+    const firstMeBody = (await firstMeRes.json()) as {
+      memberships: unknown[]
+      activeOrganizationId: string | null
+    }
+    expect(firstMeBody.memberships).toEqual([])
+    expect(firstMeBody.activeOrganizationId).toBeNull()
+    expect(readPrincipalCache(USER, { cacheScope })).not.toBeNull()
+
+    const registerRes = await app.request(
+      '/staff/register-owner',
+      send('POST', { organizationName: 'Babeh', outletName: 'Pusat' }, authHeaders),
+    )
+    expect(registerRes.status).toBe(201)
+    expect(readPrincipalCache(USER, { cacheScope })).toBeNull()
+
+    const nextMeRes = await app.request('/me', { headers: authHeaders })
+    expect(nextMeRes.status).toBe(200)
+    const nextMeBody = (await nextMeRes.json()) as {
+      memberships: Array<{ organizationId: string; organizationName: string; role: string }>
+      activeOrganizationId: string | null
+    }
+    expect(nextMeBody.activeOrganizationId).toBe(ORG)
+    expect(nextMeBody.memberships).toEqual([
+      {
+        organizationId: ORG,
+        organizationName: 'Babeh',
+        role: 'owner',
+      },
+    ])
+  })
+
+  it('invalidates principalCache for staff.userId after POST / and PATCH /:staffId', async () => {
+    const cacheScope = 'staff-mutations-test'
+    const mockLookupDb = {
+      query: {
+        users: {
+          findFirst: vi.fn(async () => ({
+            id: USER,
+            email: 'kasir@example.com',
+            fullName: 'Kasir',
+            avatarPreset: 'preset-01',
+            avatarObjectKey: null,
+            activeOrganizationId: ORG,
+          })),
+        },
+        memberships: {
+          findMany: vi.fn(async () => [
+            {
+              organizationId: ORG,
+              role: 'admin',
+              createdAt: new Date('2026-01-01T00:00:00Z'),
+              organization: { id: ORG, name: 'Babeh' },
+            },
+          ]),
+        },
+      },
+    } as unknown as Parameters<typeof createDatabasePrincipalLookup>[0]
+
+    const lookup = createDatabasePrincipalLookup(mockLookupDb, { cacheScope })
+
+    await lookup({ userId: USER, email: 'kasir@example.com' })
+    expect(readPrincipalCache(USER, { cacheScope })).not.toBeNull()
+
+    repo.createStaffProfile.mockResolvedValueOnce(staffDto)
+    const createRes = await buildApp().request(
+      base,
+      send('POST', {
+        fullName: 'Kasir',
+        email: 'kasir@example.com',
+        password: 'password123',
+        role: 'cashier',
+        outletId: OUTLET,
+      }),
+    )
+    expect(createRes.status).toBe(201)
+    expect(readPrincipalCache(USER, { cacheScope })).toBeNull()
+
+    await lookup({ userId: USER, email: 'kasir@example.com' })
+    expect(readPrincipalCache(USER, { cacheScope })).not.toBeNull()
+
+    repo.updateStaffProfile.mockResolvedValueOnce(staffDto)
+    const patchRes = await buildApp().request(
+      `${base}/${STAFF}`,
+      send('PATCH', { role: 'courier' }),
+    )
+    expect(patchRes.status).toBe(200)
+    expect(readPrincipalCache(USER, { cacheScope })).toBeNull()
   })
 })

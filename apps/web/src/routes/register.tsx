@@ -14,6 +14,7 @@ import { Card } from '@/components/ui/card'
 import { FormErrorAlert, FormField } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
+import { laundryKeys } from '@/hooks/api/useLaundryMe'
 import { restoreSession } from '@/lib/auth-client'
 import { meQueryOptions } from '@/lib/me'
 import { cn } from '@/lib/utils'
@@ -91,6 +92,7 @@ function OwnerRegisterPage() {
       }
 
       queryClient.setQueryData(meQueryOptions().queryKey, result.me)
+      await queryClient.invalidateQueries({ queryKey: laundryKeys.all })
       await router.invalidate()
       await navigate({ href: '/app/core-data' })
     } catch (error) {

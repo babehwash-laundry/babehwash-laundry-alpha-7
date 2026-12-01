@@ -15,6 +15,13 @@
       "when": 1764576000000,
       "tag": "0001_laundry_domain",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1764583200000,
+      "tag": "0002_auth_user_trigger",
+      "breakpoints": true
     }
   ]
 }

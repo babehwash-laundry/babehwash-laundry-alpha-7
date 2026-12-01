@@ -95,7 +95,8 @@ export function AppLayout() {
       const redirectTo = currentInternalPath(activePathname) ?? undefined
       if (restored.session && !restored.expired) {
         try {
-          const me = await queryClient.ensureQueryData(meQueryOptions())
+          const options = meQueryOptions()
+          const me = await queryClient.ensureQueryData(options)
           if (cancelled || isLogoutInProgress()) return
           const role = activeRole(me)
           const targetPath = redirectTo ?? activePathname
@@ -105,6 +106,19 @@ export function AppLayout() {
             access: routeAccess(role, targetPath),
           })
           void syncSessionCookie(restored.session, me.activeOrganizationId)
+
+          const queryState = queryClient.getQueryState(options.queryKey)
+          if (queryState?.dataUpdatedAt === 0) {
+            const freshMe = await queryClient.fetchQuery(options)
+            if (cancelled || isLogoutInProgress()) return
+            const freshRole = activeRole(freshMe)
+            profileStore.current.set({
+              me: freshMe,
+              role: freshRole,
+              access: routeAccess(freshRole, targetPath),
+            })
+            void syncSessionCookie(restored.session, freshMe.activeOrganizationId)
+          }
         } catch (error) {
           if (cancelled || isLogoutInProgress()) return
           if (!(error instanceof SessionExpiredError)) return
