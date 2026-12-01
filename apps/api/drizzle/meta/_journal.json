@@ -8,6 +8,13 @@
       "when": 1764374400000,
       "tag": "0000_baseline",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1764576000000,
+      "tag": "0001_laundry_domain",
+      "breakpoints": true
     }
   ]
 }
