@@ -11,7 +11,14 @@ import {
 } from '@babehwash-laundry-alpha-7/shared/contracts'
 import { Hono, type Context } from 'hono'
 import { invalidatePrincipalCache } from '../auth/jwt'
-import { buildAvatarFields, type FinanceRepository, type UserAvatarRecord } from '../db/types'
+import {
+  buildAvatarFields,
+  type AppRepository,
+  type FinanceRepository,
+  type UserAccessibleOutletRecord,
+  type UserAvatarRecord,
+  type UserStaffProfileRecord,
+} from '../db/types'
 import type { ApiEnv } from '../env'
 import { RepositoryError, errorBody, formatZodError } from '../http/errors'
 import {
@@ -122,14 +129,63 @@ async function resolveMeContext(
   return { ok: true, principal: auth.principal, repository, storage }
 }
 
+export type EnrichedMeResponse = MeResponseDTO & {
+  staffProfiles: UserStaffProfileRecord[]
+  outlets: UserAccessibleOutletRecord[]
+}
+
+async function loadMeStaffContext(
+  principal: MeResponseDTO,
+  repository: AppRepository | undefined,
+): Promise<{
+  staffProfiles: UserStaffProfileRecord[]
+  outlets: UserAccessibleOutletRecord[]
+}> {
+  if (!repository) {
+    return { staffProfiles: [], outlets: [] }
+  }
+
+  const staffProfiles = await repository.listUserStaffProfiles(principal.user.id)
+
+  const ownerOrgSet = new Set<string>()
+  for (const membership of principal.memberships) {
+    if (membership.role === 'owner') {
+      ownerOrgSet.add(membership.organizationId)
+    }
+  }
+  for (const profile of staffProfiles) {
+    if (profile.role === 'owner') {
+      ownerOrgSet.add(profile.organizationId)
+    }
+  }
+
+  const assignedOutletSet = new Set<string>()
+  for (const profile of staffProfiles) {
+    if (profile.outletId && !ownerOrgSet.has(profile.organizationId)) {
+      assignedOutletSet.add(profile.outletId)
+    }
+  }
+
+  const outlets = await repository.listUserAccessibleOutlets({
+    ownerOrganizationIds: [...ownerOrgSet],
+    assignedOutletIds: [...assignedOutletSet],
+  })
+
+  return { staffProfiles, outlets }
+}
+
 function toMeResponse({
   principal,
   record,
+  staffProfiles,
+  outlets,
 }: {
   principal: MeResponseDTO
   record: UserAvatarRecord
-}): MeResponseDTO {
-  return MeResponseDTOSchema.parse({
+  staffProfiles: UserStaffProfileRecord[]
+  outlets: UserAccessibleOutletRecord[]
+}): EnrichedMeResponse {
+  const base = MeResponseDTOSchema.parse({
     user: {
       id: record.userId,
       email: record.email,
@@ -142,6 +198,12 @@ function toMeResponse({
     memberships: principal.memberships,
     activeOrganizationId: principal.activeOrganizationId,
   })
+
+  return {
+    ...base,
+    staffProfiles,
+    outlets,
+  }
 }
 
 async function deleteAvatarObjectSafely({
@@ -170,7 +232,12 @@ meRoutes.get(mePath, async (c) => {
     return c.json(errorBody('internal_error', 'Respons API tidak sesuai kontrak'), 500)
   }
 
-  return c.json(body.data)
+  const { staffProfiles, outlets } = await loadMeStaffContext(body.data, c.var.repository)
+  return c.json({
+    ...body.data,
+    staffProfiles,
+    outlets,
+  })
 })
 
 meRoutes.patch(mePath, async (c) => {
@@ -220,7 +287,10 @@ meRoutes.patch(mePath, async (c) => {
   }
 
   invalidatePrincipalCache(ctx.principal.user.id)
-  return c.json(toMeResponse({ principal: ctx.principal, record: updated.user }))
+  const { staffProfiles, outlets } = await loadMeStaffContext(ctx.principal, ctx.repository)
+  return c.json(
+    toMeResponse({ principal: ctx.principal, record: updated.user, staffProfiles, outlets }),
+  )
 })
 
 meRoutes.post(`${mePath}/avatar`, async (c) => {
@@ -309,7 +379,10 @@ meRoutes.post(`${mePath}/avatar`, async (c) => {
   }
 
   invalidatePrincipalCache(ctx.principal.user.id)
-  return c.json(toMeResponse({ principal: ctx.principal, record: updated.user }))
+  const { staffProfiles, outlets } = await loadMeStaffContext(ctx.principal, ctx.repository)
+  return c.json(
+    toMeResponse({ principal: ctx.principal, record: updated.user, staffProfiles, outlets }),
+  )
 })
 
 meRoutes.delete(`${mePath}/avatar`, async (c) => {
@@ -330,7 +403,10 @@ meRoutes.delete(`${mePath}/avatar`, async (c) => {
     key: updated.previousAvatarObjectKey,
   })
   invalidatePrincipalCache(ctx.principal.user.id)
-  return c.json(toMeResponse({ principal: ctx.principal, record: updated.user }))
+  const { staffProfiles, outlets } = await loadMeStaffContext(ctx.principal, ctx.repository)
+  return c.json(
+    toMeResponse({ principal: ctx.principal, record: updated.user, staffProfiles, outlets }),
+  )
 })
 
 meRoutes.get(`${mePath}/avatar`, async (c) => {

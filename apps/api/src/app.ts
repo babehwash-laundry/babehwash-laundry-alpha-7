@@ -9,14 +9,26 @@ import type { ApiEnv } from './env'
 import { errorBody } from './http/errors'
 import {
   captureAuthorization,
+  isReadOnlyMethod,
   requireOrganizationMember,
   requirePrincipal,
+  requireStaffRole,
   resolveDatabaseUrl,
   type VerifyAccessToken,
 } from './middleware/auth'
+import { catalogRoutes } from './routes/catalog'
 import { coreRoutes } from './routes/core'
+import { courierRoutes } from './routes/courier'
+import { customerRoutes } from './routes/customers'
+import { deletionRequestRoutes } from './routes/deletion-requests'
 import { healthRoutes } from './routes/health'
+import { inventoryRoutes } from './routes/inventory'
 import { meRoutes } from './routes/me'
+import { orderRoutes } from './routes/orders'
+import { outletRoutes } from './routes/outlets'
+import { productionRoutes } from './routes/production'
+import { publicTrackRoutes } from './routes/public-track'
+import { registerOwnerRoutes, staffRoutes } from './routes/staff'
 
 const defaultWebOrigins = ['http://localhost:3760', 'http://127.0.0.1:3760']
 
@@ -40,7 +52,7 @@ export function createApp(options?: {
   app.use('*', async (c, next) => {
     const middleware = cors({
       origin: webOrigins(c.env?.WEB_ORIGIN),
-      allowHeaders: ['Content-Type', 'Authorization'],
+      allowHeaders: ['Content-Type', 'Authorization', 'X-Outlet-Id'],
       allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       maxAge: 86400,
     })
@@ -90,6 +102,8 @@ export function createApp(options?: {
   )
 
   app.route('/', healthRoutes)
+  app.route('/public/track', publicTrackRoutes)
+  app.route('/staff', registerOwnerRoutes)
 
   const injectMeRepository: MiddlewareHandler<ApiEnv> = async (c, next) => {
     if (options?.repository) {
@@ -98,12 +112,9 @@ export function createApp(options?: {
       return
     }
 
-    const isGetMe = c.req.method === 'GET' && c.req.path === '/me'
-    if (!isGetMe) {
-      const database = c.get('getDatabase')()
-      if (database) {
-        c.set('repository', createDrizzleRepository(database.db))
-      }
+    const database = c.get('getDatabase')()
+    if (database) {
+      c.set('repository', createDrizzleRepository(database.db))
     }
 
     await next()
@@ -139,6 +150,89 @@ export function createApp(options?: {
     await next()
   })
   organization.route('/', coreRoutes)
+
+  const guardedOutlets = new Hono<ApiEnv>()
+  const outletGuard = requireStaffRole(['owner'], { readOnlyAllowed: true })
+  guardedOutlets.use('*', outletGuard)
+  guardedOutlets.use('/:outletId', outletGuard)
+  guardedOutlets.use('/:outletId/*', outletGuard)
+  guardedOutlets.route('/', outletRoutes)
+  organization.route('/outlets', guardedOutlets)
+
+  const guardedStaff = new Hono<ApiEnv>()
+  guardedStaff.use('*', async (c, next) => {
+    const guard = isReadOnlyMethod(c.req.method)
+      ? requireStaffRole(['owner', 'cashier'])
+      : requireStaffRole(['owner'])
+    return guard(c, next)
+  })
+  guardedStaff.route('/', staffRoutes)
+  organization.route('/staff', guardedStaff)
+
+  const guardedCatalog = new Hono<ApiEnv>()
+  guardedCatalog.use('*', async (c, next) => {
+    const isVoucherValidate =
+      c.req.method.toUpperCase() === 'POST' && c.req.path.endsWith('/vouchers/validate')
+    const guard = isVoucherValidate
+      ? requireStaffRole(['owner', 'cashier'])
+      : requireStaffRole(['owner'], { readOnlyAllowed: true })
+    return guard(c, next)
+  })
+  guardedCatalog.route('/', catalogRoutes)
+  organization.route('/catalog', guardedCatalog)
+
+  const guardedInventory = new Hono<ApiEnv>()
+  guardedInventory.use('*', async (c, next) => {
+    const guard = isReadOnlyMethod(c.req.method)
+      ? requireStaffRole(['owner', 'cashier', 'workshop'])
+      : requireStaffRole(['owner', 'workshop'])
+    return guard(c, next)
+  })
+  guardedInventory.route('/', inventoryRoutes)
+  organization.route('/inventory', guardedInventory)
+
+  const guardedCustomers = new Hono<ApiEnv>()
+  guardedCustomers.use('*', requireStaffRole(['owner', 'cashier']))
+  guardedCustomers.route('/', customerRoutes)
+  organization.route('/customers', guardedCustomers)
+
+  const guardedOrders = new Hono<ApiEnv>()
+  guardedOrders.use('*', requireStaffRole(['owner', 'cashier'], { readOnlyAllowed: true }))
+  guardedOrders.route('/', orderRoutes)
+  organization.route('/orders', guardedOrders)
+
+  const guardedDeletionRequests = new Hono<ApiEnv>()
+  guardedDeletionRequests.use(
+    '*',
+    requireStaffRole(['owner'], {
+      forbiddenMessage: 'Hanya owner yang dapat mengakses dan memproses pengajuan hapus transaksi',
+    }),
+  )
+  guardedDeletionRequests.route('/', deletionRequestRoutes)
+  organization.route('/deletion-requests', guardedDeletionRequests)
+
+  const guardedProduction = new Hono<ApiEnv>()
+  guardedProduction.use('*', async (c, next) => {
+    const guard = isReadOnlyMethod(c.req.method)
+      ? requireStaffRole(['owner', 'workshop', 'cashier'])
+      : requireStaffRole(['owner', 'workshop'])
+    return guard(c, next)
+  })
+  guardedProduction.route('/', productionRoutes)
+  organization.route('/production', guardedProduction)
+
+  const guardedCourier = new Hono<ApiEnv>()
+  guardedCourier.use('*', async (c, next) => {
+    const method = c.req.method.toUpperCase()
+    const guard = isReadOnlyMethod(method)
+      ? requireStaffRole(['owner', 'cashier', 'courier'])
+      : method === 'POST'
+        ? requireStaffRole(['owner', 'cashier'])
+        : requireStaffRole(['owner', 'courier'])
+    return guard(c, next)
+  })
+  guardedCourier.route('/', courierRoutes)
+  organization.route('/courier', guardedCourier)
 
   app.route('/organizations/:organizationId', organization)
 
