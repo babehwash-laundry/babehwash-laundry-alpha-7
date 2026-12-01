@@ -6,6 +6,7 @@ import {
 import { Hono } from 'hono'
 import { z } from 'zod/v4-mini'
 import type { ApiEnv } from '../env'
+import { invalidatePrincipalCache } from '../auth/jwt'
 import { RepositoryError, errorBody, formatZodError } from '../http/errors'
 import { requireOrganizationRole, requirePrincipal } from '../middleware/auth'
 import { bootstrapOwnerOrganization } from '../repositories/staff/bootstrapOwnerOrganization'
@@ -86,6 +87,7 @@ staffRoutes.post('/', async (c) => {
       input: parsed.data,
       actor: actorFromContext(c),
     })
+    invalidatePrincipalCache(staff.userId)
     return c.json(staff, 201)
   } catch (err) {
     if (err instanceof RepositoryError) return repositoryErrorResponse(c, err)
@@ -116,6 +118,7 @@ staffRoutes.patch('/:staffId', async (c) => {
       actor: actorFromContext(c),
     })
     if (!staff) return c.json(errorBody('not_found', 'Staf tidak ditemukan'), 404)
+    invalidatePrincipalCache(staff.userId)
     return c.json(staff)
   } catch (err) {
     if (err instanceof RepositoryError) return repositoryErrorResponse(c, err)
@@ -153,6 +156,7 @@ registerOwnerRoutes.post('/register-owner', requirePrincipal(), async (c) => {
         phone: parsed.data.outletPhone ?? null,
       },
     })
+    invalidatePrincipalCache(principal.user.id)
     return c.json(result, 201)
   } catch (err) {
     if (err instanceof RepositoryError) return repositoryErrorResponse(c, err)
