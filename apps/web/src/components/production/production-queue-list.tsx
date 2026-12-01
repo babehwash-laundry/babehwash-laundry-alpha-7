@@ -117,7 +117,7 @@ export function ProductionQueueList({
             className={cn(
               'block w-full cursor-pointer rounded-2xl border p-4 text-left transition-[transform,border-color,background-color] duration-150 ease-out active:scale-99',
               isSelected
-                ? 'border-[#163300] bg-secondary/45 shadow-[0_1px_2px_rgba(22,51,0,0.08)] dark:border-primary dark:bg-secondary/35'
+                ? 'border-primary bg-secondary/45 shadow-xs'
                 : 'border-border bg-card shadow-[0_1px_2px_rgba(14,15,12,0.04)] hover:border-foreground/25',
             )}
           >
@@ -164,7 +164,7 @@ export function ProductionQueueList({
                 className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-muted"
               >
                 <div
-                  className="h-full rounded-full bg-[#163300] transition-[width] duration-200 ease-out dark:bg-primary"
+                  className="h-full rounded-full bg-primary transition-[width] duration-200 ease-out"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>

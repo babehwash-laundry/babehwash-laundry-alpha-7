@@ -320,8 +320,8 @@ export function DeletionApprovalTab({ outletId, onNotice }: DeletionApprovalTabP
                 className={cn(
                   'inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:min-h-9 md:px-3.5 md:py-1.5',
                   isActive
-                    ? 'border-[#163300] bg-[#163300] text-[#9fe870] dark:border-[#9fe870] dark:bg-[#9fe870] dark:text-[#163300]'
-                    : 'border-border bg-card text-foreground hover:bg-(--wise-hover)',
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground',
                 )}
               >
                 {option.label}

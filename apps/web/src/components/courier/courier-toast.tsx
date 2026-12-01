@@ -52,7 +52,7 @@ export function BottomCenterToast({
         withBottomNavOffset ? 'bottom-20 md:bottom-6' : 'bottom-6',
         isError
           ? 'border-expense/35 bg-expense-soft text-expense'
-          : 'border-[#054d28]/25 bg-income-soft text-[#163300] dark:border-income/40 dark:text-secondary-foreground',
+          : 'border-income/25 bg-income-soft text-income dark:border-income/40 dark:text-secondary-foreground',
       )}
     >
       <span
@@ -60,7 +60,7 @@ export function BottomCenterToast({
           'flex size-7 shrink-0 items-center justify-center rounded-full',
           isError
             ? 'bg-destructive text-destructive-foreground'
-            : 'bg-[#163300] text-[#9fe870] dark:bg-primary dark:text-primary-foreground',
+            : 'bg-primary text-primary-foreground',
         )}
       >
         {isError ? (

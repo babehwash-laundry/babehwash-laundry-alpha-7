@@ -349,7 +349,7 @@ export function CourierBoard() {
                 className={cn(
                   'inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none active:scale-97',
                   active
-                    ? 'border-[#163300] bg-[#163300] text-white dark:border-[#9fe870] dark:bg-primary dark:text-primary-foreground'
+                    ? 'border-primary bg-primary text-primary-foreground'
                     : 'border-border bg-card text-foreground hover:bg-muted/60',
                 )}
               >
@@ -358,7 +358,7 @@ export function CourierBoard() {
                   className={cn(
                     'inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums',
                     active
-                      ? 'bg-white/20 text-white dark:bg-[#163300]/20 dark:text-[#163300]'
+                      ? 'bg-primary-foreground/20 text-primary-foreground'
                       : 'bg-muted text-muted-foreground',
                   )}
                 >

@@ -24,6 +24,6 @@ export default defineConfig({
     tailwindcss(),
   ],
   ssr: {
-    noExternal: [/^@manatek\/shared/],
+    noExternal: [/^@babehwash-laundry-alpha-7\/shared/],
   },
 })

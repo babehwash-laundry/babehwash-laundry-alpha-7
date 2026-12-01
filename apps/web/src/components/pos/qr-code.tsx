@@ -538,7 +538,7 @@ export function QrCodeSvg({ value, size = 144, className, label }: QrCodeSvgProp
       className={cn('rounded-xl border border-border bg-white p-1.5', className)}
     >
       <rect width={viewBoxSize} height={viewBoxSize} fill="#ffffff" />
-      <path d={path} fill="#0e0f0c" />
+      <path d={path} fill="#0f172a" />
     </svg>
   )
 }

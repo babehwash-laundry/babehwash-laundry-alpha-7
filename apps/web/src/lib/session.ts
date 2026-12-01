@@ -3,9 +3,9 @@ import { profileStore } from '../stores/profile'
 import { sessionStore } from '../stores/session'
 import { clearSessionCookie } from './session-cookie'
 
-export const sessionStorageKey = 'manatek.auth.session'
-export const meSnapshotStorageKey = 'manatek.auth.me.snapshot'
-export const dashboardSnapshotStorageKey = 'manatek.dashboard.snapshot'
+export const sessionStorageKey = 'babehwash.auth.session'
+export const meSnapshotStorageKey = 'babehwash.auth.me.snapshot'
+export const dashboardSnapshotStorageKey = 'babehwash.dashboard.snapshot'
 
 export const ClientSessionDTOSchema = z.object({
   accessToken: z.string().check(z.minLength(1)),

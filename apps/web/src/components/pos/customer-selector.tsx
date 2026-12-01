@@ -121,7 +121,7 @@ export function CustomerSelector({
         <Card className="border-primary/60 bg-secondary/50 p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#163300] text-[#9fe870]">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <CheckIcon className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -211,7 +211,7 @@ export function CustomerSelector({
                 className={cn(
                   'flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-[transform,background-color,border-color,box-shadow] duration-150 active:scale-[0.98]',
                   isSelected
-                    ? 'border-[#163300] bg-secondary/70 shadow-xs dark:border-primary dark:bg-secondary/40'
+                    ? 'border-primary bg-secondary/70 shadow-xs'
                     : 'border-border bg-card shadow-[0_1px_2px_rgba(14,15,12,0.05)] hover:border-foreground/30',
                 )}
               >
@@ -229,7 +229,7 @@ export function CustomerSelector({
                   className={cn(
                     'flex size-8 shrink-0 items-center justify-center rounded-full border',
                     isSelected
-                      ? 'border-[#163300] bg-[#163300] text-[#9fe870] dark:border-primary dark:bg-primary dark:text-primary-foreground'
+                      ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border bg-muted/50 text-muted-foreground',
                   )}
                 >

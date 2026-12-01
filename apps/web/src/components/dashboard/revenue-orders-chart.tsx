@@ -23,12 +23,12 @@ export function RevenueOrdersChart({ data, isLoading, isError, onRetry }: Revenu
   const hasAnyOrders = useMemo(() => data.some((point) => point.orderCount > 0), [data])
 
   const option = useMemo<DashboardChartOption>(() => {
-    const labelColor = isDark ? '#b9bfb4' : '#454745'
-    const splitLineColor = isDark ? 'rgba(185, 191, 180, 0.14)' : 'rgba(14, 15, 12, 0.08)'
-    const barColor = isDark ? '#9fe870' : '#163300'
-    const tooltipBg = isDark ? '#171c13' : '#ffffff'
-    const tooltipBorder = isDark ? '#636c5d' : 'rgba(14, 15, 12, 0.14)'
-    const tooltipText = isDark ? '#f5f7f2' : '#0e0f0c'
+    const labelColor = isDark ? '#94a3b8' : '#475569'
+    const splitLineColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)'
+    const barColor = isDark ? '#60a5fa' : '#2563eb'
+    const tooltipBg = isDark ? '#0f172a' : '#ffffff'
+    const tooltipBorder = isDark ? '#334155' : 'rgba(15, 23, 42, 0.14)'
+    const tooltipText = isDark ? '#f8fafc' : '#0f172a'
 
     return {
       tooltip: {

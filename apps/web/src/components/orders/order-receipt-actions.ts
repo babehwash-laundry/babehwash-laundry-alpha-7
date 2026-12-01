@@ -185,9 +185,9 @@ export function printOrderInvoicePdf(order: ExtendedOrderDetail): boolean {
 <title>Invoice ${escapeHtml(orderCode)}</title>
 <style>
   @page { margin: 16mm; size: A4; }
-  body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; color: #0e0f0c; margin: 0; font-size: 13px; line-height: 1.5; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; margin: 0; font-size: 13px; line-height: 1.5; }
   .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #d4d7d0; padding-bottom: 16px; margin-bottom: 20px; }
-  .brand { font-size: 20px; font-weight: 800; color: #163300; }
+  .brand { font-size: 20px; font-weight: 800; color: #2563eb; }
   .muted { color: #5c5f58; font-size: 12px; }
   .sub { color: #5c5f58; font-size: 11px; margin-top: 2px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
@@ -199,7 +199,7 @@ export function printOrderInvoicePdf(order: ExtendedOrderDetail): boolean {
   .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .totals { margin-left: auto; width: 280px; }
   .total-row { display: flex; justify-content: space-between; padding: 4px 0; font-variant-numeric: tabular-nums; }
-  .total-grand { border-top: 1px solid #0e0f0c; margin-top: 6px; padding-top: 8px; font-weight: 700; font-size: 15px; }
+  .total-grand { border-top: 1px solid #0f172a; margin-top: 6px; padding-top: 8px; font-weight: 700; font-size: 15px; }
 </style>
 </head>
 <body>

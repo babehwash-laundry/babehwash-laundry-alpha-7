@@ -70,7 +70,7 @@ export function CoreDataTabBar({
               className={cn(
                 'inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform] duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-97',
                 isActive
-                  ? 'bg-[#163300] text-[#9fe870] shadow-[0_1px_2px_rgba(14,15,12,0.16)] dark:bg-[#9fe870] dark:text-[#163300]'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
                   : 'border border-border bg-card text-muted-foreground shadow-[0_1px_2px_rgba(14,15,12,0.06)] hover:text-foreground',
               )}
             >
@@ -107,7 +107,7 @@ export function CoreDataToast({
         'fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex max-w-[calc(100vw-2.5rem)] -translate-x-1/2 animate-in items-center gap-2.5 rounded-full border px-4 py-2 text-sm font-semibold shadow-[0_8px_24px_rgba(14,15,12,0.18)] duration-200 fade-in-0 slide-in-from-bottom-3 motion-reduce:animate-none md:bottom-6',
         isError
           ? 'border-expense/35 bg-expense-soft text-expense'
-          : 'border-[#054d28]/30 bg-[#163300] text-[#9fe870] dark:border-income/40 dark:bg-[#1f3611] dark:text-[#e2f6d5]',
+          : 'border-income/30 bg-primary text-primary-foreground',
       )}
     >
       {isError ? (
@@ -358,7 +358,7 @@ export function ActiveStatusSwitchRow({
         onClick={() => onCheckedChange(!checked)}
         className={cn(
           'touch-target relative inline-flex h-7.75 w-12.75 shrink-0 cursor-pointer items-center rounded-full p-1 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
-          checked ? 'bg-[#163300] dark:bg-[#9fe870]' : 'bg-muted-foreground/30',
+          checked ? 'bg-primary' : 'bg-muted-foreground/30',
         )}
       >
         <span

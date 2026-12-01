@@ -385,7 +385,7 @@ export function ProductionChecklistCard({
                   className={cn(
                     'flex min-h-13 w-full cursor-pointer items-center gap-3.5 rounded-xl border px-4 py-3 text-left transition-[transform,background-color,border-color] duration-150 ease-out active:scale-98 disabled:cursor-not-allowed',
                     step.isDone
-                      ? 'border-[#163300]/25 bg-secondary/55 text-foreground dark:border-primary/35 dark:bg-secondary/45'
+                      ? 'border-primary/30 bg-secondary/55 text-foreground'
                       : 'border-border bg-card text-foreground shadow-[0_1px_2px_rgba(14,15,12,0.04)] hover:border-foreground/25',
                     isMutating && 'opacity-75',
                   )}
@@ -395,7 +395,7 @@ export function ProductionChecklistCard({
                     className={cn(
                       'flex size-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-150',
                       step.isDone
-                        ? 'border-[#163300] bg-[#163300] text-[#9fe870] dark:border-primary dark:bg-primary dark:text-primary-foreground'
+                        ? 'border-primary bg-primary text-primary-foreground'
                         : 'border-input bg-background text-transparent',
                     )}
                   >

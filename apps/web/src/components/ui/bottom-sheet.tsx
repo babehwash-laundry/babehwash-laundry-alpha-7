@@ -295,7 +295,7 @@ export function BottomSheet({
     if (!open) return null
     return (
       <div className="fixed inset-0 z-50 flex items-end justify-center">
-        <div className="fixed inset-0 bg-[#0e0f0c]/30 backdrop-blur-[2px] dark:bg-black/85" />
+        <div className="fixed inset-0 bg-foreground/30 backdrop-blur-[2px] dark:bg-black/85" />
         <div
           role={role}
           aria-modal="true"
@@ -325,7 +325,7 @@ export function BottomSheet({
         <DialogPrimitive.Backdrop
           data-slot="sheet-overlay"
           className={cn(
-            'fixed inset-0 z-50 bg-[#0e0f0c]/30 backdrop-blur-[2px] transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 dark:bg-black/85',
+            'fixed inset-0 z-50 bg-foreground/30 backdrop-blur-[2px] transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 dark:bg-black/85',
             canDrag && 'cursor-pointer',
           )}
         />

@@ -62,7 +62,7 @@ const ADJUST_MODE_OPTIONS: readonly RadioCardOption<'in' | 'out' | 'adjustment'>
     description: 'Restock / belanja bahan baru',
     icon: ArrowDownLeftIcon,
     iconClassName: 'bg-income-soft text-income',
-    activeClassName: 'has-data-checked:border-[#054d28]/45 has-data-checked:bg-income-soft/45',
+    activeClassName: 'has-data-checked:border-income/45 has-data-checked:bg-income-soft/45',
   },
   {
     value: 'out',
