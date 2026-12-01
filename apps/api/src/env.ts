@@ -16,6 +16,10 @@ export type ApiEnv = {
     UPLOADS_BUCKET?: R2Bucket
     RECEIPTS_BUCKET?: R2Bucket
     IMAGES?: ImagesBinding
+    /** Optional global fallback token for Fonnte WhatsApp API (outlet-level token overrides this). */
+    FONNTE_API_TOKEN?: string
+    /** Public frontend base URL used when building customer tracking links (e.g. `/track/:orderNumber`). */
+    PUBLIC_APP_URL?: string
     /** Local `.dev.vars` only. Do not set in `wrangler.jsonc`. */
     ENVIRONMENT?: string
   }

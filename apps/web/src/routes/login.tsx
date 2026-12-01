@@ -27,7 +27,7 @@ export const Route = createFileRoute('/login')({
     const restored = await restoreSession()
     if (restored.session && !restored.expired) {
       throw redirect({
-        href: safeInternalPath(search.redirect) ?? '/',
+        href: safeInternalPath(search.redirect) ?? '/app',
         replace: true,
       })
     }
@@ -81,7 +81,7 @@ function LoginPage() {
       const result = await signIn(parsed.data.email, parsed.data.password)
       queryClient.setQueryData(meQueryOptions().queryKey, result.me)
       await router.invalidate()
-      await navigate({ href: safeInternalPath(search.redirect) ?? '/' })
+      await navigate({ href: safeInternalPath(search.redirect) ?? '/app' })
     } catch (error) {
       setFormError(error instanceof Error ? error.message : loginCopy.unknown)
     } finally {

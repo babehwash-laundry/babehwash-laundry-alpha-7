@@ -10,6 +10,7 @@ import type {
   MemberDTO,
   UpdateMemberRequestBodyDTO,
 } from '@babehwash-laundry-alpha-7/shared/contracts'
+import type { StaffRoleDTO } from '@babehwash-laundry-alpha-7/shared/laundry'
 
 export type Page<T> = {
   items: T[]
@@ -53,6 +54,35 @@ export type AuditActor = {
 export type UserAvatarUpdateResult = {
   user: UserAvatarRecord
   previousAvatarObjectKey: string | null
+}
+
+export type UserStaffProfileRecord = {
+  id: string
+  organizationId: string
+  userId: string
+  outletId: string | null
+  role: StaffRoleDTO
+  isActive: boolean
+}
+
+export type UserAccessibleOutletRecord = {
+  id: string
+  organizationId: string
+  code: string
+  name: string
+  address: string | null
+  phone: string | null
+  isActive: boolean
+  taxRateBps: number
+  serviceFee: number
+  hasFonnteToken: boolean
+  hasLogo: boolean
+  createdAt: string
+}
+
+export type UserAccessibleOutletsQuery = {
+  ownerOrganizationIds: string[]
+  assignedOutletIds: string[]
 }
 
 const REDACTED_AUDIT_KEYS = new Set([
@@ -194,6 +224,15 @@ export type AppRepository = {
   ): Promise<DeleteMemberResult>
 
   listAuditLogs(organizationId: string, query: AuditLogListParamsDTO): Promise<Page<AuditLogDTO>>
+
+  listUserStaffProfiles(userId: string): Promise<UserStaffProfileRecord[]>
+  findStaffProfileForOrganization(
+    organizationId: string,
+    userId: string,
+  ): Promise<UserStaffProfileRecord | null>
+  listUserAccessibleOutlets(
+    query: UserAccessibleOutletsQuery,
+  ): Promise<UserAccessibleOutletRecord[]>
 }
 
 /** Alias kept for compatibility with copied repository modules. */

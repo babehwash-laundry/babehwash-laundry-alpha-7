@@ -5,6 +5,7 @@ import type {
   AuditLogDTO,
   MemberDTO,
 } from '@babehwash-laundry-alpha-7/shared/contracts'
+import type { StaffRoleDTO } from '@babehwash-laundry-alpha-7/shared/laundry'
 import { RepositoryError } from '../http/errors'
 import {
   buildAvatarFields,
@@ -15,7 +16,9 @@ import {
   type AppRepository,
   type AuditActor,
   type DeleteMemberResult,
+  type UserAccessibleOutletRecord,
   type UserAvatarRecord,
+  type UserStaffProfileRecord,
 } from './types'
 
 export type MemoryMemberSeed = {
@@ -29,10 +32,68 @@ export type MemoryMemberSeed = {
   avatarObjectKey?: string | null
 }
 
-export function createMemoryRepository(seed?: { members?: MemoryMemberSeed[] }): AppRepository {
+export type MemoryStaffProfileSeed = {
+  id?: string
+  organizationId: string
+  userId: string
+  outletId: string | null
+  role: StaffRoleDTO
+  isActive?: boolean
+}
+
+export type MemoryOutletSeed = {
+  id?: string
+  organizationId: string
+  code?: string
+  name: string
+  address?: string | null
+  phone?: string | null
+  isActive?: boolean
+  taxRateBps?: number
+  serviceFee?: number
+  hasFonnteToken?: boolean
+  hasLogo?: boolean
+  createdAt?: string
+}
+
+export function createMemoryRepository(seed?: {
+  members?: MemoryMemberSeed[]
+  staffProfiles?: MemoryStaffProfileSeed[]
+  outlets?: MemoryOutletSeed[]
+}): AppRepository {
   const users = new Map<string, UserAvatarRecord>()
   const members = new Map<string, MemberDTO & { avatarObjectKey: string | null }>()
+  const staffProfileList: UserStaffProfileRecord[] = []
+  const outletList: UserAccessibleOutletRecord[] = []
   const auditLogs: AuditLogDTO[] = []
+
+  for (const item of seed?.staffProfiles ?? []) {
+    staffProfileList.push({
+      id: item.id ?? randomUUID(),
+      organizationId: item.organizationId,
+      userId: item.userId,
+      outletId: item.outletId,
+      role: item.role,
+      isActive: item.isActive ?? true,
+    })
+  }
+
+  for (const item of seed?.outlets ?? []) {
+    outletList.push({
+      id: item.id ?? randomUUID(),
+      organizationId: item.organizationId,
+      code: item.code ?? 'MAIN',
+      name: item.name,
+      address: item.address ?? null,
+      phone: item.phone ?? null,
+      isActive: item.isActive ?? true,
+      taxRateBps: item.taxRateBps ?? 0,
+      serviceFee: item.serviceFee ?? 0,
+      hasFonnteToken: item.hasFonnteToken ?? false,
+      hasLogo: item.hasLogo ?? false,
+      createdAt: item.createdAt ?? new Date().toISOString(),
+    })
+  }
 
   for (const item of seed?.members ?? []) {
     const id = item.id ?? randomUUID()
@@ -269,6 +330,27 @@ export function createMemoryRepository(seed?: { members?: MemoryMemberSeed[] }):
         offset,
         total: filtered.length,
       }
+    },
+
+    async listUserStaffProfiles(userId) {
+      return staffProfileList.filter((profile) => profile.userId === userId && profile.isActive)
+    },
+
+    async findStaffProfileForOrganization(organizationId, userId) {
+      return (
+        staffProfileList.find(
+          (profile) => profile.organizationId === organizationId && profile.userId === userId,
+        ) ?? null
+      )
+    },
+
+    async listUserAccessibleOutlets(query) {
+      const ownerOrgSet = new Set(query.ownerOrganizationIds)
+      const assignedOutletSet = new Set(query.assignedOutletIds)
+      if (ownerOrgSet.size === 0 && assignedOutletSet.size === 0) return []
+      return outletList.filter(
+        (outlet) => ownerOrgSet.has(outlet.organizationId) || assignedOutletSet.has(outlet.id),
+      )
     },
   }
 }
