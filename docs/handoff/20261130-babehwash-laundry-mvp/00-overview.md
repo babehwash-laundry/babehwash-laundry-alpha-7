@@ -17,7 +17,7 @@
   - **Kasir (`/app/pos`, `/app/orders`)**: mobile/tablet-first — sequential 1-column flow on phone (2-column on tablet/desktop), sticky thumb-zone bottom bar (total + primary CTA), direct phone camera capture for item evidence photos, and bottom sheet on phone (`< 768px`) for receipt preview, Bluetooth thermal print, and Fonnte WA send.
   - **Owner (`/app`, `/app/core-data`, `/app/orders` Deletion Approval tab)**: desktop/tablet-first with `sidebar-07` on wide viewports + outlet switcher, automatically adapting to mobile bottom navigation + bottom sheets on phone (`< 768px`).
 - **Tactile Mobile-First UI Standards**:
-  - Follow `.agents/skills/tactile-design/SKILL.md` (especially `references/mobile.md`) + `antislop` (`during` mode), keeping active preset `b3Z4MR346a`.
+  - Follow the `tactile-design` skill from `fullstack-mvp-kit` (especially `references/mobile.md`) + `antislop` (`during` mode), keeping active preset `b3Z4MR346a`.
   - On phone (`< 768px`): modals/forms render as draggable **Bottom Sheets** (`100dvh`, `env(safe-area-inset-*)`, `translate` drag dismiss), minimum `44px` touch targets, `16px` input text (prevents iOS zoom), `15px` mobile body floor, and compact card/list rows replacing wide tables (no horizontal page scroll).
   - Server-side pagination + `/summary` endpoints, Zero CLS skeletons, bottom-center toasts, and mandatory quality gate (`format:check`, `lint`, `lint:tw`, `typecheck`, `test`, `build`).
 - **Key Integrations**:

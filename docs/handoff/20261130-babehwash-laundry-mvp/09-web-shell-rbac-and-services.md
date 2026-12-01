@@ -10,7 +10,7 @@ Build the adaptive multi-device shell for BabehWash Laundry: role-aware navigati
 
 ## Context & Constraints
 
-- Keep the active `shadcn/ui` preset (`b3Z4MR346a`) and follow `.agents/skills/tactile-design/SKILL.md` + `references/mobile.md` + `antislop` (`during` mode).
+- Keep the active `shadcn/ui` preset (`b3Z4MR346a`) and follow the `tactile-design` skill from `fullstack-mvp-kit` (`references/mobile.md`) + `antislop` (`during` mode).
 - Adaptive Shell Matrix:
   - `owner`: `sidebar-07` + outlet switcher on `>= 768px`; automatically switches to compact top bar + **Mobile Bottom Navigation** + bottom-sheet outlet switcher on `< 768px`.
   - `cashier`, `workshop`, `courier`: mobile/tablet-first shell using compact top bar (`56px + env(safe-area-inset-top)`) + **Mobile Bottom Navigation** (`env(safe-area-inset-bottom)`) on phone/tablet (`< 1024px`), with optional clean rail on desktop so field/counter staff never deal with a cramped desktop sidebar.

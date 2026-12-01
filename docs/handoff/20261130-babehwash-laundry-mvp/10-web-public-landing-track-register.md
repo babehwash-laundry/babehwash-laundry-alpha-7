@@ -10,7 +10,7 @@ Build the 100% mobile-first public pages: `/` (brand landing + prominent QR scan
 
 ## Context & Constraints
 
-- Follow `.agents/skills/tactile-design/SKILL.md` (`references/mobile.md`) + `antislop` (`during` mode) + `product-copy.md` using preset `b3Z4MR346a`.
+- Follow the `tactile-design` skill from `fullstack-mvp-kit` (`references/mobile.md`) + `antislop` (`during` mode) + `product-copy` rule using preset `b3Z4MR346a`.
 - 100% mobile-first single-column layout (`20px` side gutters on phone, `>= 44px` tap targets, `16px` input fields, full-width stacked primary actions).
 - Ensure Zero CLS skeletons while `/api/public/track/:orderNumber` loads.
 - `/track/$orderNumber` must work cleanly when scanned from a printed QR receipt or label, showing a clear vertical step timeline without exposing customer PII.
