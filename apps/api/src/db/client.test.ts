@@ -25,6 +25,15 @@ describe('resolvePostgresSslOption', () => {
     expect(resolvePostgresSslOption('postgres:///babehwash')).toBeUndefined()
   })
 
+  it('returns undefined for Cloudflare Hyperdrive synthetic hosts (*.hyperdrive.local)', () => {
+    expect(
+      resolvePostgresSslOption('postgresql://user:pass@abc123.hyperdrive.local:5432/postgres'),
+    ).toBeUndefined()
+    expect(
+      resolvePostgresSslOption('postgresql://user:pass@HYPERDRIVE.LOCAL:5432/postgres'),
+    ).toBeUndefined()
+  })
+
   it('returns "require" for non-local hosts unless sslmode=disable is set', () => {
     expect(
       resolvePostgresSslOption('postgresql://postgres:secret@db.abcdef.supabase.co:5432/postgres'),
@@ -83,5 +92,10 @@ describe('createDatabase', () => {
     createDatabase(disabledSslUrl)
     const disabledOptions = mocks.postgres.mock.calls.at(-1)?.[1] as Record<string, unknown>
     expect(disabledOptions).not.toHaveProperty('ssl')
+
+    const hyperdriveUrl = 'postgresql://user:pass@abc123.hyperdrive.local:5432/postgres'
+    createDatabase(hyperdriveUrl)
+    const hyperdriveOptions = mocks.postgres.mock.calls.at(-1)?.[1] as Record<string, unknown>
+    expect(hyperdriveOptions).not.toHaveProperty('ssl')
   })
 })
