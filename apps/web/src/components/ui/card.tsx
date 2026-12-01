@@ -68,7 +68,9 @@ export function KpiCard({
     <span
       className={cn(
         'inline-flex size-8 shrink-0 items-center justify-center rounded-full',
-        isHero ? 'bg-[#9fe870] text-[#163300]' : 'bg-secondary text-secondary-foreground',
+        isHero
+          ? 'bg-primary-foreground/15 text-primary-foreground'
+          : 'bg-secondary text-secondary-foreground',
         iconClassName,
       )}
     >
@@ -90,7 +92,7 @@ export function KpiCard({
     <Card
       className={cn(
         'flex min-w-0 flex-col justify-between p-3.5 sm:p-3 lg:p-4',
-        isHero && 'border-[#163300] bg-[#163300] text-white dark:border-[#9fe870]/25',
+        isHero && 'border-primary bg-primary text-primary-foreground',
         className,
       )}
       {...props}

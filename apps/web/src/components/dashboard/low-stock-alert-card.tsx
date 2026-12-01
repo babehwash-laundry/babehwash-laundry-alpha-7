@@ -74,7 +74,7 @@ export function LowStockAlertCard({ canManageCoreData }: { canManageCoreData: bo
             </p>
           </div>
         ) : lowStockItems.length === 0 ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-[#054d28]/20 bg-income-soft/60 px-4 py-4 text-[#163300] dark:border-income/30 dark:text-secondary-foreground">
+          <div className="flex items-center gap-3 rounded-2xl border border-income/20 bg-income-soft/60 px-4 py-4 text-income dark:border-income/30 dark:text-secondary-foreground">
             <CheckCircle2Icon className="size-5 shrink-0 text-income" aria-hidden="true" />
             <div className="min-w-0">
               <p className="text-sm font-semibold">Semua stok bahan mencukupi</p>

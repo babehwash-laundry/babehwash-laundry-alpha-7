@@ -669,7 +669,7 @@ function ServiceFormModal({
                     className={cn(
                       'inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-lg border px-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
                       step.isRequired
-                        ? 'border-[#054d28]/30 bg-income-soft text-income'
+                        ? 'border-income/30 bg-income-soft text-income'
                         : 'border-border bg-muted text-muted-foreground',
                     )}
                   >

@@ -19,7 +19,7 @@ import {
 export function TrackingTimelineSkeleton() {
   return (
     <div role="status" aria-label="Memuat status pesanan" aria-busy="true" className="space-y-4">
-      <Card className="overflow-hidden border-[#163300] bg-[#163300] p-5 text-white">
+      <Card className="overflow-hidden border-primary bg-primary p-5 text-primary-foreground">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-2">
             <Skeleton className="h-4 w-28 rounded-lg bg-white/20" />
@@ -115,7 +115,7 @@ export function TrackingResultView({
 
   return (
     <div className="space-y-4">
-      <Card className="overflow-hidden border-[#163300] bg-[#163300] p-5 text-white dark:border-[#9fe870]/25">
+      <Card className="overflow-hidden border-primary bg-primary p-5 text-primary-foreground">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="text-sm font-medium text-[#d3f2c0]">Nomor order</p>
@@ -131,7 +131,10 @@ export function TrackingResultView({
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
           <StatusBadge status={paymentMeta.status} label={paymentMeta.label} />
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 text-sm font-medium text-white">
-            <MapPinIcon className="size-3.5 shrink-0 text-[#9fe870]" aria-hidden="true" />
+            <MapPinIcon
+              className="size-3.5 shrink-0 text-primary-foreground/80"
+              aria-hidden="true"
+            />
             <span>{data.outletName}</span>
           </span>
         </div>
@@ -187,7 +190,7 @@ export function TrackingResultView({
                       aria-hidden="true"
                       className={cn(
                         'absolute top-8 bottom-0 left-4 w-px -translate-x-1/2',
-                        step.isDone ? 'bg-[#163300] dark:bg-primary/60' : 'bg-border',
+                        step.isDone ? 'bg-primary' : 'bg-border',
                       )}
                     />
                   ) : null}
@@ -197,9 +200,9 @@ export function TrackingResultView({
                     className={cn(
                       'relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold',
                       step.isDone
-                        ? 'bg-[#163300] text-[#9fe870] dark:bg-primary dark:text-primary-foreground'
+                        ? 'bg-primary text-primary-foreground'
                         : isCurrent
-                          ? 'border-2 border-[#163300] bg-secondary text-secondary-foreground dark:border-primary'
+                          ? 'border-2 border-primary bg-secondary text-secondary-foreground'
                           : 'border border-border bg-muted text-muted-foreground',
                     )}
                   >

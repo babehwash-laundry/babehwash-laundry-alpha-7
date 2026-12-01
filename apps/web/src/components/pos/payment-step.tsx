@@ -143,7 +143,7 @@ export function PaymentStep({ payment, estimate, onChange }: PaymentStepProps) {
               className={cn(
                 'flex min-h-16 cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-left transition-[transform,background-color,border-color,box-shadow] duration-150 active:scale-[0.98]',
                 selected
-                  ? 'border-[#163300] bg-secondary/70 shadow-xs dark:border-primary dark:bg-secondary/40'
+                  ? 'border-primary bg-secondary/70 shadow-xs'
                   : 'border-border bg-card shadow-[0_1px_2px_rgba(14,15,12,0.05)] hover:border-foreground/30',
               )}
             >
@@ -151,7 +151,7 @@ export function PaymentStep({ payment, estimate, onChange }: PaymentStepProps) {
                 className={cn(
                   'mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full',
                   selected
-                    ? 'bg-[#163300] text-[#9fe870] dark:bg-primary dark:text-primary-foreground'
+                    ? 'bg-primary text-primary-foreground'
                     : 'bg-muted text-muted-foreground',
                 )}
               >
@@ -185,7 +185,7 @@ export function PaymentStep({ payment, estimate, onChange }: PaymentStepProps) {
                     className={cn(
                       'flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2.5 text-center transition-[transform,background-color,border-color] duration-150 active:scale-[0.97]',
                       selected
-                        ? 'border-[#163300] bg-[#163300] text-[#9fe870] shadow-xs dark:border-primary dark:bg-primary dark:text-primary-foreground'
+                        ? 'border-primary bg-primary text-primary-foreground shadow-xs'
                         : 'border-border bg-card text-foreground hover:border-foreground/30',
                     )}
                   >
@@ -212,7 +212,7 @@ export function PaymentStep({ payment, estimate, onChange }: PaymentStepProps) {
                       className={cn(
                         'min-h-11 cursor-pointer rounded-xl border px-3.5 py-2 text-left text-sm transition-colors active:scale-[0.98]',
                         active
-                          ? 'border-[#163300] bg-secondary/70 font-semibold text-foreground dark:border-primary dark:bg-secondary/40'
+                          ? 'border-primary bg-secondary/70 font-semibold text-foreground'
                           : 'border-border bg-card text-muted-foreground hover:text-foreground',
                       )}
                     >

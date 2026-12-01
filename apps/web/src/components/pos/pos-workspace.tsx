@@ -435,7 +435,7 @@ export function PosWorkspace() {
                   className={cn(
                     'inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold whitespace-nowrap transition-colors active:scale-[0.97]',
                     active
-                      ? 'border-[#163300] bg-[#163300] text-[#9fe870] dark:border-primary dark:bg-primary dark:text-primary-foreground'
+                      ? 'border-primary bg-primary text-primary-foreground'
                       : completed
                         ? 'border-border bg-secondary/60 text-foreground'
                         : 'border-border bg-card text-muted-foreground',

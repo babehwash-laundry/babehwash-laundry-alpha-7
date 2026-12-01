@@ -64,7 +64,7 @@ export function CourierTaskCard({
     <Card
       className={cn(
         'flex min-w-0 flex-col gap-3.5 p-4 transition-colors',
-        task.status === 'on_the_way' && 'border-[#163300]/35 dark:border-[#9fe870]/40',
+        task.status === 'on_the_way' && 'border-primary/40',
       )}
     >
       {/* Header row: Type, Order code, Status */}

@@ -228,8 +228,8 @@ function ProductionPage() {
                 className={cn(
                   'inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-97',
                   isSelected
-                    ? 'border-[#163300] bg-[#163300] text-white dark:border-primary dark:bg-primary dark:text-primary-foreground'
-                    : 'border-border bg-card text-foreground shadow-[0_1px_2px_rgba(14,15,12,0.05)] hover:border-foreground/30',
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border bg-card text-foreground shadow-xs hover:border-foreground/30',
                 )}
               >
                 {option.label}

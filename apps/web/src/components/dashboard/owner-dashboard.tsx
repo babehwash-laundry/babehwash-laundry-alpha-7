@@ -89,7 +89,7 @@ export function OwnerDashboard({ outletName }: { outletName: string }) {
                 className={cn(
                   'inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none active:scale-97',
                   active
-                    ? 'border-[#163300] bg-[#163300] text-white dark:border-[#9fe870] dark:bg-primary dark:text-primary-foreground'
+                    ? 'border-primary bg-primary text-primary-foreground'
                     : 'border-border bg-card text-foreground hover:bg-muted/60',
                 )}
               >

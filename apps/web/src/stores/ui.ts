@@ -1,7 +1,7 @@
 import { observable } from '@legendapp/state'
 
 export const SIDEBAR_STORAGE_KEY = 'babehwash-laundry-alpha-7:sidebar-open'
-export const SIDEBAR_COOKIE_NAME = 'manatek_sidebar_open'
+export const SIDEBAR_COOKIE_NAME = 'babehwash_sidebar_open'
 
 function readInitialSidebarOpen(): boolean {
   if (typeof window === 'undefined') return true

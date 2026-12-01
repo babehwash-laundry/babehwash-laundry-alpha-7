@@ -128,7 +128,7 @@ export function StorageRackSheet({
                   className={cn(
                     'flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-3 py-2 text-[15px] font-semibold transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-97 disabled:cursor-not-allowed disabled:opacity-60',
                     isSelected
-                      ? 'border-[#163300] bg-[#163300] text-white dark:border-primary dark:bg-primary dark:text-primary-foreground'
+                      ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border bg-card text-foreground shadow-[0_1px_2px_rgba(14,15,12,0.06)] hover:border-foreground/30',
                   )}
                 >
